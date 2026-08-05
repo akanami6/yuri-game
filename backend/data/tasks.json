@@ -1,0 +1,22 @@
+[
+  {"id":"task_spring_breeze","name":"春风送暖","condition":"送出5张礼物","type":"action","target_count":5,"track":"gifts_given"},
+  {"id":"task_resource_tycoon","name":"资源大亨","condition":"送出3件装备","type":"action","target_count":3,"track":"equips_given"},
+  {"id":"task_mind_master","name":"攻心高手","condition":"出3张攻心卡","type":"action","target_count":3,"track":"mind_cards_played"},
+  {"id":"task_breakup_master","name":"拆散达人","condition":"让1对情侣分手","type":"action","target_count":1,"track":"couples_broken"},
+  {"id":"task_guardian","name":"守护者","condition":"成功防御3次攻击","type":"action","target_count":3,"track":"attacks_defended"},
+  {"id":"task_matchmaker","name":"红娘","condition":"让2对玩家成功交往","type":"action","target_count":2,"track":"couples_formed_helped"},
+  {"id":"task_dual_wielder","name":"双修者","condition":"同时持有2件装备","type":"state","target_count":2,"track":"current_equips"},
+  {"id":"task_gift_collector","name":"礼物收集家","condition":"同时持有3张同种礼物","type":"state","target_count":3,"track":"same_gift_count"},
+  {"id":"task_heart_throb","name":"心动满分","condition":"对某一角色好感达到80+","type":"state","target_count":80,"track":"max_favor"},
+  {"id":"task_charm_awakening","name":"魅力觉醒","condition":"自身魅力达到50","type":"state","target_count":50,"track":"current_charm"},
+  {"id":"task_king_return","name":"王者归来","condition":"自身魅力成为场上最高","type":"state","target_count":1,"track":"is_highest_charm"},
+  {"id":"task_popular","name":"大众情人","condition":"同时被2人以上喜欢(对方对你好感≥40)","type":"state","target_count":2,"track":"admirers_count"},
+  {"id":"task_long_love","name":"长情者","condition":"与同一人交往满2个学年","type":"state","target_count":8,"track":"same_partner_turns"},
+  {"id":"task_loyal_heart","name":"不渝之心","condition":"全程未对真爱使用任何降低好感的卡","type":"state","target_count":1,"track":"never_harmed_true_love"},
+  {"id":"task_queen_challenge","name":"女王挑战","condition":"让黄金院麗華对你好感超过30","type":"character","target_id":"reika","target_count":30,"track":"specific_favor"},
+  {"id":"task_save_yandere","name":"拯救病娇","condition":"让緋宮椿成功交往任意角色","type":"character","target_id":"tsubaki","target_count":1,"track":"partner_exists"},
+  {"id":"task_expose_diviner","name":"揭穿占卜","condition":"抓到乌拉拉一次说谎并公开","type":"character","target_id":"urara","target_count":1,"track":"lie_exposed"},
+  {"id":"task_transfer_care","name":"转校生关怀","condition":"让七海翼对你好感+30以上","type":"character","target_id":"tsubasa","target_count":30,"track":"specific_favor"},
+  {"id":"task_literary_friend","name":"文豪之友","condition":"与月見遥进行3次约会","type":"character","target_id":"haruka","target_count":3,"track":"date_count"},
+  {"id":"task_unrequited_love","name":"单恋实现","condition":"让白鳥こころ对你表白成功","type":"character","target_id":"kokoro","target_count":1,"track":"confessed_to_you"}
+]

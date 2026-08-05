@@ -1,0 +1,36 @@
+[
+  {"id":"event_duty","name":"一起值日","category":"contact","description":"今日的值日生工作很繁重。","effect":"random_pair_friendship","params":{"value":5}},
+  {"id":"event_rain","name":"雨中共伞","category":"contact","description":"突然下起了大雨,只有一把伞。","effect":"random_pair_friendship","params":{"value":5}},
+  {"id":"event_studyroom","name":"自习室","category":"contact","description":"自习室里难得的安静时光。","effect":"random_pair_friendship","params":{"value":5}},
+  {"id":"event_lunch","name":"午餐拼桌","category":"contact","description":"食堂人满为患,只能拼桌了。","effect":"random_pair_friendship","params":{"value":5}},
+  {"id":"event_walkhome","name":"放学顺路","category":"contact","description":"放学后偶然发现同路。","effect":"random_pair_friendship","params":{"value":5}},
+  {"id":"event_club","name":"社团活动","category":"contact","description":"社团活动热火朝天。","effect":"random_pair_friendship","params":{"value":5}},
+  {"id":"event_library","name":"图书馆相遇","category":"contact","description":"在图书馆的角落里偶遇。","effect":"random_pair_friendship","params":{"value":5}},
+  {"id":"event_gymclass","name":"体育课配对","category":"contact","description":"体育老师随机分组的双人练习。","effect":"random_pair_friendship","params":{"value":5}},
+
+  {"id":"event_rumor_spread","name":"谣言四起","category":"misunderstand","description":"奇怪的传言在学校里蔓延……","effect":"random_target_charm_down","params":{"value":-3}},
+  {"id":"event_oldletter","name":"旧情书","category":"misunderstand","description":"一封旧情书被翻了出来。","effect":"random_target_favor_change","params":{"value":-5}},
+  {"id":"event_caught_alone","name":"撞见独处","category":"misunderstand","description":"被人撞见和某人独处一室。","effect":"random_pair_rumor","params":{"gossip_targets":2}},
+  {"id":"event_wrongmsg","name":"错发消息","category":"misunderstand","description":"一条消息发错了人……","effect":"random_target_favor_change","params":{"value":-3}},
+  {"id":"event_photo","name":"被人拍到","category":"misunderstand","description":"有人偷拍了照片传到群里。","effect":"random_target_charm_down","params":{"value":-3}},
+  {"id":"event_spy","name":"暗中观察被发现","category":"misunderstand","description":"悄悄关注某人的行为被发现了。","effect":"reveal_interest_target","params":{}},
+
+  {"id":"event_classvote","name":"班级投票","category":"public","description":"全班投票评选最有魅力的人!","effect":"most_charming_bonus","params":{"value":2}},
+  {"id":"event_psychtest","name":"心理测试周","category":"public","description":"学校组织心理测试,各种问题让人心跳加速。","effect":"reveal_random_favor","params":{}},
+  {"id":"event_newspaper","name":"校刊采访","category":"public","description":"校刊记者随机采访,问题尖锐。","effect":"reveal_crush_public","params":{}},
+  {"id":"event_studentcouncil","name":"学生大会","category":"public","description":"学生会长樱花院主持全体会议。","effect":"boost_sakuranoin","params":{}},
+  {"id":"event_sportsday","name":"运动会","category":"public","description":"全校运动会,全员参与!","effect":"all_draw_cards","params":{"count":2}},
+
+  {"id":"event_shopping","name":"商店街","category":"resource","description":"学校附近的商店街大促销!","effect":"all_draw_gift","params":{"count":1}},
+  {"id":"event_exam","name":"期末考试","category":"resource","description":"期末考季,需要专心备考。","effect":"all_discard","params":{"count":2}},
+  {"id":"event_parttime","name":"兼职机会","category":"resource","description":"有个不错的兼职机会……","effect":"player_choice_charm_or_draw","params":{"charm":3,"draw":2}},
+  {"id":"event_birthday","name":"生日派对","category":"resource","description":"今天是某位同学的生日!","effect":"random_target_all_favor_up","params":{"value":3}},
+  {"id":"event_scholarship","name":"奖学金公布","category":"resource","description":"奖学金名单公布。","effect":"high_charm_bonus","params":{"value":1}},
+  {"id":"event_parents","name":"家长会","category":"resource","description":"家长会来临,可以选择参加或逃课。","effect":"player_choice_skip_or_draw","params":{"draw":2}},
+
+  {"id":"event_literature","name":"文学奖征文","category":"trigger","description":"年度文学奖征文开始!月見遥的专长领域。","effect":"boost_haruka","params":{"value":5}},
+  {"id":"event_divination","name":"占卜大会","category":"trigger","description":"占卜师乌拉拉主办的神秘占卜大会。","effect":"boost_urara","params":{}},
+  {"id":"event_brawl","name":"不良斗殴","category":"trigger","description":"校园里发生了斗殴事件……黒澤蘭的领域。","effect":"boost_ran","params":{}},
+  {"id":"event_welcome","name":"转校生欢迎会","category":"trigger","description":"为转校生举办的欢迎会!","effect":"boost_tsubasa","params":{}},
+  {"id":"event_salon","name":"贵族沙龙","category":"trigger","description":"凤条院茉莉主办的贵族沙龙,名流云集。","effect":"boost_mari","params":{"gift_draw":2}}
+]

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>桜の花咲く頃に · 百合恋爱博弈</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css?v=7" />
+  <link rel="stylesheet" href="css/cards.css?v=7" />
+  <link rel="stylesheet" href="css/galgame.css?v=7" />
+</head>
+<body>
+  <!-- Ambient sakura petals -->
+  <div id="petals" aria-hidden="true"></div>
+
+  <!-- ════════ SETUP SCREEN ════════ -->
+  <section id="setup-screen" class="screen">
+    <div class="setup-inner">
+      <header class="setup-head">
+        <h1 class="game-title">桜の花咲く頃に</h1>
+        <p class="game-sub">在樱花落尽之前，赢得她的心 · 三年的恋爱博弈</p>
+      </header>
+
+      <p class="setup-prompt">选择你要扮演的少女</p>
+      <div id="char-grid" class="char-grid"><!-- filled by JS --></div>
+
+      <div class="setup-detail" id="setup-detail" hidden>
+        <div class="detail-portrait"><img id="detail-img" alt="" /></div>
+        <div class="detail-text">
+          <h2 id="detail-name">—</h2>
+          <p id="detail-identity" class="detail-identity">—</p>
+          <p id="detail-stats" class="detail-stats">—</p>
+          <p id="detail-skill" class="detail-skill">—</p>
+          <p id="detail-personality" class="detail-personality">—</p>
+        </div>
+      </div>
+
+      <div class="player-count">
+        <span class="pc-label">同届人数</span>
+        <input type="range" id="pc-range" min="4" max="11" value="6" />
+        <span class="pc-val" id="pc-val">6 人</span>
+        <span class="pc-tip">推荐 6–8 人：人少博弈单调，人多回合变长</span>
+      </div>
+
+      <button id="start-btn" class="btn-primary" disabled>开始游戏</button>
+      <p class="setup-foot">其余同学将由 AI 扮演 · 自备 DeepSeek API 可让她们更聪明</p>
+    </div>
+  </section>
+
+  <!-- ════════ GAME SCREEN ════════ -->
+  <section id="game-screen" class="screen" hidden>
+    <!-- TOP BAR -->
+    <header id="top-bar">
+      <div class="tb-left">
+        <span class="tb-logo">桜</span>
+        <span id="tb-date" class="tb-date">一年级 · 春</span>
+      </div>
+      <div class="tb-mid">
+        <div class="tb-ap" id="tb-ap" title="行动点">
+          <span class="ap-label">行动点</span>
+          <span class="ap-dots" id="ap-dots"></span>
+        </div>
+        <div class="tb-actor" id="tb-actor">准备中…</div>
+      </div>
+      <div class="tb-right">
+        <button id="log-toggle" class="tb-icon-btn" title="事件记录">📜</button>
+        <button id="end-turn-btn" class="btn-end" hidden>结束回合</button>
+      </div>
+    </header>
+
+    <!-- MAIN GRID -->
+    <div id="main-grid">
+      <!-- LEFT: phone — contacts, affection, interactions -->
+      <aside id="char-rail" class="phone-shell">
+        <div class="phone">
+          <div class="phone-top">
+            <span class="phone-cam"></span>
+            <span class="phone-title">桜Chat</span>
+          </div>
+          <div id="char-list" class="contact-list"><!-- filled by JS --></div>
+          <div id="my-panel" class="my-panel" data-self="1">
+            <div class="my-portrait"><img id="my-img" alt="" /></div>
+            <div class="my-info">
+              <div class="my-name" id="my-name">—</div>
+              <div class="my-charm" id="my-charm">魅力 —</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER: stage -->
+      <main id="stage">
+        <div id="scene-layer"></div>
+        <div id="portrait-layer"></div>
+        <div id="speech-bubble" class="speech-bubble" hidden>
+          <span id="speech-text"></span>
+        </div>
+        <div id="targeting-hint" class="targeting-hint" hidden></div>
+        <div id="narration" class="narration" hidden>
+          <span id="narration-text"></span>
+        </div>
+      </main>
+
+      <!-- RIGHT: event log -->
+      <aside id="log-rail" class="log-rail">
+        <div class="rail-head">事件记录</div>
+        <div id="log-list"></div>
+      </aside>
+    </div>
+
+    <!-- HAND + ACTIONS -->
+    <footer id="hand-bar">
+      <div id="action-buttons" class="action-buttons">
+        <button class="act-btn act-skill" data-act="skill" hidden>✨ 技能</button>
+        <button class="act-btn act-consult" data-act="consult" hidden>🕵 与乌拉拉沟通</button>
+      </div>
+      <div id="hand-cards" class="hand-cards"><!-- filled by JS --></div>
+    </footer>
+  </section>
+
+  <!-- ════════ OVERLAYS ════════ -->
+  <!-- Phone contact / chat sheet -->
+  <div id="contact-sheet" class="contact-sheet" hidden>
+    <div class="cs-phone">
+      <div class="cs-head">
+        <button id="cs-back" class="cs-back">‹</button>
+        <img id="cs-avatar" class="cs-avatar" alt="" />
+        <div class="cs-id">
+          <div class="cs-name" id="cs-name">—</div>
+          <div class="cs-meta" id="cs-meta">—</div>
+        </div>
+      </div>
+      <div id="cs-thread" class="cs-thread"><!-- bubbles --></div>
+      <div id="cs-actions" class="cs-actions"><!-- action buttons --></div>
+    </div>
+  </div>
+
+  <!-- Gift / notification popup (phone style) -->
+  <div id="gift-pop" class="gift-pop" hidden>
+    <div class="gp-inner"><span class="gp-emoji" id="gp-emoji">🎁</span><span class="gp-text" id="gp-text"></span></div>
+  </div>
+
+  <div id="phase-banner" class="phase-banner" hidden>
+    <div class="pb-inner">
+      <div class="pb-sub" id="pb-sub"></div>
+      <div class="pb-title" id="pb-title"></div>
+    </div>
+  </div>
+
+  <div id="modal-root" class="modal-root" hidden>
+    <div class="modal-card" id="modal-card">
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- END SCREEN -->
+  <section id="end-screen" class="screen end-screen" hidden>
+    <div class="end-inner">
+      <div class="end-petals" aria-hidden="true"></div>
+      <h1 class="end-title">毕业典礼</h1>
+      <div class="end-winner" id="end-winner"></div>
+      <div class="end-ranking" id="end-ranking"></div>
+      <button id="replay-btn" class="btn-primary">再来一局</button>
+    </div>
+  </section>
+
+  <script src="js/api.js?v=7"></script>
+  <script src="js/card_render.js?v=7"></script>
+  <script src="js/ui.js?v=7"></script>
+  <script src="js/main.js?v=7"></script>
+</body>
+</html>

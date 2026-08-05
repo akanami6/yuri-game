@@ -1,0 +1,113 @@
+/* ═══════════════ cards & hand ═══════════════ */
+#hand-bar {
+  flex: 0 0 var(--hand-h); height: var(--hand-h);
+  display: flex; flex-direction: column; align-items: center;
+  background: linear-gradient(0deg, rgba(42,31,51,.92), rgba(26,19,32,.55));
+  border-top: 1px solid rgba(232,93,150,.25);
+  position: relative; z-index: 15;
+}
+.action-buttons {
+  display: flex; gap: 10px; padding: 8px 0 4px; flex: 0 0 auto;
+}
+.act-btn {
+  font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--cream);
+  padding: 7px 18px; border-radius: 24px;
+  background: rgba(54,42,68,.85); border: 1.5px solid rgba(232,93,150,.35);
+  transition: transform .14s, background .14s, border-color .14s, box-shadow .14s;
+}
+.act-btn:hover:not(:disabled) {
+  background: rgba(232,93,150,.22); transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(232,93,150,.3);
+}
+.act-btn:disabled { opacity: .35; cursor: not-allowed; }
+.act-btn.armed { background: var(--sakura-deep); border-color: var(--gold); color: #fff;
+  box-shadow: 0 0 0 2px rgba(245,197,99,.5); }
+.act-btn.act-skill { border-color: rgba(110,168,255,.5); }
+.act-btn.act-skill:hover:not(:disabled) { background: rgba(110,168,255,.22); }
+.act-btn.act-consult { border-color: rgba(120,200,160,.55); }
+.act-btn.act-consult:hover:not(:disabled) { background: rgba(120,200,160,.2); }
+
+.hand-cards {
+  flex: 1; display: flex; align-items: flex-end; justify-content: center;
+  gap: 2px; padding-bottom: 8px; width: 100%; min-height: 0;
+  perspective: 900px;
+}
+.hand-cards.empty::after {
+  content: "暂无手牌"; color: var(--mist); opacity: .5; font-size: 13px; align-self: center; padding-bottom: 30px;
+}
+
+.game-card {
+  position: relative; flex: 0 0 auto;
+  width: 86px; height: 116px; border-radius: 11px;
+  background: linear-gradient(165deg, var(--ink-3), var(--ink-2));
+  border: 2px solid var(--cardc, var(--mist));
+  box-shadow: 0 6px 14px rgba(0,0,0,.45);
+  transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s, margin .18s;
+  cursor: grab; overflow: hidden; transform-origin: bottom center;
+  margin: 0 -10px;
+}
+.game-card:hover {
+  transform: translateY(-26px) scale(1.12) rotate(0deg) !important;
+  z-index: 30; box-shadow: 0 18px 34px rgba(0,0,0,.55), 0 0 18px var(--cardc);
+  margin: 0 6px;
+}
+.game-card.dragging { opacity: .55; cursor: grabbing; }
+.game-card.armed {
+  transform: translateY(-26px) scale(1.12) !important; z-index: 31;
+  box-shadow: 0 0 0 3px var(--gold), 0 18px 34px rgba(0,0,0,.55);
+}
+.game-card .gc-type-strip {
+  height: 6px; width: 100%; background: var(--cardc, var(--mist));
+}
+.game-card .gc-img {
+  width: 100%; height: 56px; object-fit: cover; background: var(--ink);
+}
+.game-card .gc-name {
+  font-size: 11px; font-weight: 700; text-align: center; padding: 4px 3px 2px; line-height: 1.15;
+  color: var(--cream);
+}
+.game-card .gc-badge {
+  position: absolute; top: 8px; right: 4px; font-size: 9px; font-weight: 700;
+  padding: 1px 5px; border-radius: 8px; background: rgba(0,0,0,.55); color: var(--cardc);
+}
+.game-card .gc-cost {
+  position: absolute; top: 8px; left: 4px; font-size: 9px; font-weight: 700;
+  padding: 1px 5px; border-radius: 8px; background: rgba(0,0,0,.6); color: var(--sakura);
+}
+
+/* type colors */
+.game-card[data-type="gift"]     { --cardc: var(--c-gift); }
+.game-card[data-type="equip"]    { --cardc: var(--c-equip); }
+.game-card[data-type="mind"]     { --cardc: var(--c-mind); }
+.game-card[data-type="relation"] { --cardc: var(--c-relation); }
+.game-card[data-type="defense"]  { --cardc: var(--c-defense); }
+.game-card[data-type="tool"]     { --cardc: var(--c-tool); }
+
+/* gift / equip in held trays use a subtle marker */
+.game-card.held-gift::after {
+  content: "持"; position: absolute; bottom: 3px; right: 4px; font-size: 9px;
+  color: var(--gold); background: rgba(0,0,0,.5); padding: 0 4px; border-radius: 6px;
+}
+.game-card.equipped-card::after {
+  content: "★装备"; position: absolute; bottom: 3px; left: 4px; font-size: 8px;
+  color: var(--gold); background: rgba(0,0,0,.5); padding: 0 4px; border-radius: 6px;
+}
+
+/* tooltip */
+.card-tip {
+  position: fixed; z-index: 200; pointer-events: none;
+  max-width: 230px; padding: 10px 12px; border-radius: 12px;
+  background: rgba(20,14,26,.97); border: 1px solid var(--cardc, var(--sakura-deep));
+  box-shadow: 0 12px 30px rgba(0,0,0,.6); font-size: 12px; line-height: 1.45;
+  opacity: 0; transition: opacity .15s;
+}
+.card-tip.show { opacity: 1; }
+.card-tip .ct-name { font-family: var(--font-display); font-size: 14px; font-weight: 700; margin-bottom: 4px; color: var(--cardc, var(--sakura)); }
+.card-tip .ct-type { font-size: 10px; color: var(--mist); margin-bottom: 6px; letter-spacing: .08em; }
+.card-tip .ct-effect { color: var(--cream); }
+.card-tip .ct-hold { color: var(--gold); margin-top: 5px; }
+
+@media (max-width: 880px) {
+  .game-card { width: 72px; height: 98px; }
+  .game-card .gc-img { height: 44px; }
+}
